@@ -1,5 +1,5 @@
 # Fork-only build of the keyboard layout fix (not part of the upstream pull request).
-# Pinned to the versions bundled with the installed DockHub 1.0.0 (.NET 10.0.12, Windows SDK projection .57),
+# Pinned to the Windows SDK projection bundled with the installed DockHub 1.0.0 (.57, WinRT.Runtime 2.2),
 # so the rebuilt DockHub.dll can replace the installed one on its own.
 name: Build patched x64
 
@@ -19,7 +19,7 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Publish win-x64 (release settings, pinned versions)
-        run: dotnet publish src/CustomDock/CustomDock.csproj -c Release -r win-x64 --self-contained true -p:PublishReadyToRun=true -p:DebugType=None -p:DebugSymbols=false -p:WindowsSdkPackageVersion=10.0.19041.57 -p:RuntimeFrameworkVersion=10.0.12 -o artifacts/publish/win-x64
+        run: dotnet publish src/CustomDock/CustomDock.csproj -c Release -r win-x64 --self-contained true -p:PublishReadyToRun=true -p:DebugType=None -p:DebugSymbols=false -p:WindowsSdkPackageVersion=10.0.19041.57 -o artifacts/publish/win-x64
 
       - name: Hashes
         shell: pwsh
