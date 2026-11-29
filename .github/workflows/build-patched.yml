@@ -1,0 +1,33 @@
+# Fork-only build of the keyboard layout fix (not part of the upstream pull request).
+name: Build patched x64
+
+on:
+  push:
+    branches: ['build/**']
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Publish win-x64 (same settings as the release)
+        shell: pwsh
+        run: pwsh installer/build.ps1 -Stage Publish -Runtime win-x64
+
+      - name: Hashes
+        shell: pwsh
+        run: Get-FileHash artifacts/publish/win-x64/DockHub.dll, artifacts/publish/win-x64/DockHub.deps.json, artifacts/publish/win-x64/DockHub.runtimeconfig.json | Format-List
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DockHub-patched-win-x64
+          path: |
+            artifacts/publish/win-x64/DockHub.dll
+            artifacts/publish/win-x64/DockHub.deps.json
+            artifacts/publish/win-x64/DockHub.runtimeconfig.json
